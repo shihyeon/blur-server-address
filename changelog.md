@@ -5,6 +5,5 @@
 - Fabric API 0.160.5+26.3
 - NeoForge 26.3.0.1-beta
 
-### Changes (1.3.0)
-- Updated to Minecraft 26.1
-- Fixed preserve cursor and highlight position during address masking
+### Changes (1.4.0)
+- Updated to Minecraft 26.3
