@@ -3,12 +3,12 @@ import org.gradle.api.Project
 object BuildConfig {
     val JAVA_VERSION: Int = 25
 
-    val MINECRAFT_VERSION_RANGE: String = ">=26.1" // range: ">=26.1 <27.1"
+    val MINECRAFT_VERSION_RANGE: String = ">=26.3" // range: ">=26.1 <27.1"
     val MINECRAFT_VERSION_MIN: String = MINECRAFT_VERSION_RANGE.split(" ")[0].replace(Regex("^[><=!\\[\\]()]+"), "")
-    val MINECRAFT_VERSION: String = "26.1"
-    val NEOFORGE_VERSION: String = "26.1.0.1-beta"
-    val FABRIC_LOADER_VERSION: String = "0.18.4"
-    val FABRIC_API_VERSION: String = "0.144.0+26.1"
+    val MINECRAFT_VERSION: String = "26.3"
+    val NEOFORGE_VERSION: String = "26.3.0.1-beta"
+    val FABRIC_LOADER_VERSION: String = "0.19.5"
+    val FABRIC_API_VERSION: String = "0.160.5+26.3"
 
     // https://semver.org/
     var MOD_VERSION: String = "1.3.0"
