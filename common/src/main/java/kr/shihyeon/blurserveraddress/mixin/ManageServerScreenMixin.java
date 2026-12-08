@@ -7,9 +7,9 @@ import kr.shihyeon.blurserveraddress.client.BlurServerAddressClient;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.ManageServerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -33,11 +33,13 @@ public abstract class ManageServerScreenMixin {
         method = "extractRenderState",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/components/EditBox;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+            target = "Lnet/minecraft/client/gui/components/EditBox;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
             ordinal = 1
         )
     )
-    private void wrapIpEditRender(EditBox editBox, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, Operation<Void> original) {
+    private void wrapIpEditRender(EditBox editBox, GuiGraphicsExtractor graphics, Operation<Void> original) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         boolean masked = !this.isLCtrlAltPressed();
         String actualValue = editBox.getValue();
         if (masked) {
@@ -48,7 +50,7 @@ public abstract class ManageServerScreenMixin {
             editBox.setCursorPosition(cursorPos);
             editBox.setHighlightPos(highlightPos);
         }
-        original.call(editBox, graphics, mouseX, mouseY, delta);
+        original.call(editBox, graphics);
         if (masked) {
             int cursorPos = editBox.getCursorPosition();
             int highlightPos = ((EditBoxAccessor) editBox).getHighlightPos();
@@ -58,7 +60,7 @@ public abstract class ManageServerScreenMixin {
             editBox.setHighlightPos(highlightPos);
         }
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             masked ? BLUE_EYE_TEXTURE : EYE_TEXTURE,
             editBox.getX() + editBox.getWidth() - editBox.getHeight() - 1,editBox.getY(),
             0, 0,
