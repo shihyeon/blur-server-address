@@ -11,7 +11,7 @@ object BuildConfig {
     val FABRIC_API_VERSION: String = "0.169.2+26.4"
 
     // https://semver.org/
-    var MOD_VERSION: String = "1.4.0"
+    var MOD_VERSION: String = "1.5.0"
 
     fun createVersionString(project: Project): String {
         val builder = StringBuilder()
